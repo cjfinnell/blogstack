@@ -111,6 +111,9 @@ async function seed() {
         .bind(crypto.randomUUID(), odid, odid, 'credential', passwordHash, nowMs, nowMs),
     ]);
 
+    // D1Database is an abstract class that only the runtime instantiates; db
+    // is a platform binding, never a constructor product.
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
     await bootstrapDocumentTypes(db);
     const rbac = new RbacService(db);
     await rbac.ensureSystemRbacSeed();
