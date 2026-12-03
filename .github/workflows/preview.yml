@@ -331,11 +331,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-node
-      # `|| true`: a PR whose preview never deployed (CI failed before the
-      # deploy step, or the site was added to PREVIEW_SITES mid-PR) has no
-      # Worker to delete, and that must not block the GitHub-side cleanup below.
-      - name: Delete preview Worker
-        run: echo y | npx wrangler delete --name "$WORKER_NAME" || true
+      # Tolerates a Worker that never existed (CI failed before the deploy
+      # step, or the site was added to PREVIEW_SITES mid-PR) but fails when a
+      # live Worker survives its delete retries — the old `|| true` here
+      # swallowed a Cloudflare 503 on 2026-09-08 and left
+      # blogstack-web-olive-pr-63 running for three months. On failure the
+      # environment below is left in place as the reconcile job's retry token.
+      - id: worker
+        name: Delete preview Worker
+        run: ./.github/scripts/delete-preview-worker.sh "$WORKER_NAME"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
@@ -359,7 +363,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Delete environment
-        if: always()
+        # Only when the Worker delete above succeeded: the environment is the
+        # preview-reconcile sweep's index, so deleting it while the Worker is
+        # still live is what orphans the Worker — leave it and reconcile retries.
+        if: always() && steps.worker.outcome == 'success'
         # GITHUB_TOKEN can never delete environments — no "administration" scope
         # exists for it, regardless of workflow or repo permission settings.
         # GH_ADMIN_TOKEN is a fine-grained PAT with Administration: Read and write.
