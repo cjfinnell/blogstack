@@ -11,16 +11,14 @@ const settings = await getSettings();
     <p class="pledge">{settings.pledge.statement}</p>
 
     <ul class="tiers">
-      {
-        settings.tipTiers.map((tier) => (
-          <li>
-            <a href={tier.href}>
-              <span class="amount">{tier.amount}</span>
-              <span class="description">{tier.description}</span>
-            </a>
-          </li>
-        ))
-      }
+      {settings.tipTiers.map((tier) => (
+        <li>
+          <a href={tier.href}>
+            <span class="amount">{tier.amount}</span>
+            <span class="description">{tier.description}</span>
+          </a>
+        </li>
+      ))}
     </ul>
   </div>
 </BaseLayout>

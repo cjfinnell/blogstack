@@ -44,18 +44,18 @@ const placeholder = size === 'map' ? settings.searchPlaceholderMap : settings.se
     </div>
 
     <nav class="primary">
-      {
-        settings.primaryNav.map((link) => (
-          <a
-            href={link.href}
-            class:list={{ on: current === link.label }}
-            aria-current={current === link.label ? 'page' : undefined}
-          >
-            {link.label}
-          </a>
-        ))
-      }
-      <a class="tip" href={settings.tipJarHref}>{settings.tipJarLabel}</a>
+      {settings.primaryNav.map((link) => (
+        <a
+          href={link.href}
+          class:list={{ on: current === link.label }}
+          aria-current={current === link.label ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a class="tip" href={settings.tipJarHref}>
+        {settings.tipJarLabel}
+      </a>
     </nav>
 
     <div class="search-slot">
@@ -66,10 +66,14 @@ const placeholder = size === 'map' ? settings.searchPlaceholderMap : settings.se
       <ThemeToggle icons />
       <details class="menu">
         <summary aria-label={settings.siteName}>
-          <span></span><span></span><span></span>
+          <span></span>
+          <span></span>
+          <span></span>
         </summary>
         <nav class="drawer">
-          {settings.primaryNav.map((link) => <a href={link.href}>{link.label}</a>)}
+          {settings.primaryNav.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))}
           <a href={settings.tipJarHref}>{settings.tipJarLabel}</a>
         </nav>
       </details>
@@ -78,25 +82,23 @@ const placeholder = size === 'map' ? settings.searchPlaceholderMap : settings.se
   <hr class="rule-full" />
 </header>
 
-{
-  size === 'home' && (
-    <section class="hero">
-      <div class="hero-inner">
-        <Wordmark size="home" siteName={settings.siteName} />
-        <Bow width={168} />
-        <p class="tagline">{settings.tagline}</p>
-        <div class="hero-search">
-          <SearchField id="home-search" placeholder={placeholder} hints={settings.searchHints} />
-        </div>
+{size === 'home' && (
+  <section class="hero">
+    <div class="hero-inner">
+      <Wordmark size="home" siteName={settings.siteName} />
+      <Bow width={168} />
+      <p class="tagline">{settings.tagline}</p>
+      <div class="hero-search">
+        <SearchField id="home-search" placeholder={placeholder} hints={settings.searchHints} />
       </div>
-      <span class="cue" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </span>
-    </section>
-  )
-}
+    </div>
+    <span class="cue" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </span>
+  </section>
+)}
 
 <style>
   .masthead {

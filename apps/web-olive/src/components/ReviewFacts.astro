@@ -25,14 +25,12 @@ const textLength = (html: string): number => html.replace(/<[^>]+>/g, '').length
 ---
 
 <dl class="review-facts">
-  {
-    facts.map((fact, i) => (
-      <div class:list={['fact', { lead: i === 0, wide: i > 0 && textLength(fact.html) > WIDE_AT }]}>
-        <dt>{fact.label}</dt>
-        <dd set:html={fact.html} />
-      </div>
-    ))
-  }
+  {facts.map((fact, i) => (
+    <div class:list={['fact', { lead: i === 0, wide: i > 0 && textLength(fact.html) > WIDE_AT }]}>
+      <dt>{fact.label}</dt>
+      <dd set:html={fact.html} />
+    </div>
+  ))}
 </dl>
 
 <style>

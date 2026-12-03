@@ -27,51 +27,43 @@ if (review.bestOccasion) facts.push(['Best occasion', review.bestOccasion]);
 ---
 
 <section class="review-header">
-  {
-    ratingPercent !== null && (
-      <div class="rating">
-        <span class="score">
-          {review.rating} <span class="scale">/ {scaleMax}</span>
-        </span>
-        <div
-          class="bar"
-          role="img"
-          aria-label={`Rated ${String(review.rating)} out of ${String(scaleMax)}`}
-        >
-          <div class="fill" style={`width: ${String(ratingPercent)}%`} />
-        </div>
+  {ratingPercent !== null && (
+    <div class="rating">
+      <span class="score">
+        {review.rating} <span class="scale">/ {scaleMax}</span>
+      </span>
+      <div
+        class="bar"
+        role="img"
+        aria-label={`Rated ${String(review.rating)} out of ${String(scaleMax)}`}
+      >
+        <div class="fill" style={`width: ${String(ratingPercent)}%`} />
       </div>
-    )
-  }
+    </div>
+  )}
   {review.verdictSummary && <p class="verdict">{review.verdictSummary}</p>}
-  {
-    facts.length > 0 && (
-      <dl>
-        {facts.map(([label, value]) => (
-          <div class="fact">
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-    )
-  }
-  {
-    review.recommendation && (
-      <p class="recommendation">
-        <strong>Recommendation:</strong> {review.recommendation}
-      </p>
-    )
-  }
-  {
-    review.cuisineTags && review.cuisineTags.length > 0 && (
-      <ul class="tags">
-        {review.cuisineTags.map((tag) => (
-          <li>{tag}</li>
-        ))}
-      </ul>
-    )
-  }
+  {facts.length > 0 && (
+    <dl>
+      {facts.map(([label, value]) => (
+        <div class="fact">
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+  {review.recommendation && (
+    <p class="recommendation">
+      <strong>Recommendation:</strong> {review.recommendation}
+    </p>
+  )}
+  {review.cuisineTags && review.cuisineTags.length > 0 && (
+    <ul class="tags">
+      {review.cuisineTags.map((tag) => (
+        <li>{tag}</li>
+      ))}
+    </ul>
+  )}
 </section>
 
 <style>

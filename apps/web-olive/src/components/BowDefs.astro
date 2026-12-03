@@ -46,19 +46,12 @@
 
     <!-- uneven, hand-painted edges -->
     <filter id="paint" x="-25%" y="-25%" width="150%" height="150%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" seed="9" result="n"
-      ></feTurbulence>
-      <feDisplacementMap
-        in="SourceGraphic"
-        in2="n"
-        scale="9"
-        xChannelSelector="R"
-        yChannelSelector="G"></feDisplacementMap>
-    </filter>
-
-    <!-- the same, plus paper grain breaking up the wash -->
-    <filter id="paintGrain" x="-25%" y="-25%" width="150%" height="150%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" seed="9" result="n"
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.02"
+        numOctaves="4"
+        seed="9"
+        result="n"
       ></feTurbulence>
       <feDisplacementMap
         in="SourceGraphic"
@@ -66,8 +59,32 @@
         scale="9"
         xChannelSelector="R"
         yChannelSelector="G"
-        result="d"></feDisplacementMap>
-      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="21" result="g"
+      ></feDisplacementMap>
+    </filter>
+
+    <!-- the same, plus paper grain breaking up the wash -->
+    <filter id="paintGrain" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.02"
+        numOctaves="4"
+        seed="9"
+        result="n"
+      ></feTurbulence>
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="n"
+        scale="9"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="d"
+      ></feDisplacementMap>
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.7"
+        numOctaves="3"
+        seed="21"
+        result="g"
       ></feTurbulence>
       <feColorMatrix in="g" type="saturate" values="0" result="gm"></feColorMatrix>
       <feComponentTransfer in="gm" result="gt">
@@ -81,13 +98,18 @@
     <g id="bowBody">
       <g fill="none" stroke-width="23" stroke-linecap="round" opacity=".88">
         <path stroke="url(#ribA)" d="M150 74 C 126 20, 52 2, 26 32 C 2 60, 62 90, 145 78"></path>
-        <path stroke="url(#ribB)" d="M150 74 C 174 20, 248 2, 274 32 C 298 60, 238 90, 155 78"
+        <path
+          stroke="url(#ribB)"
+          d="M150 74 C 174 20, 248 2, 274 32 C 298 60, 238 90, 155 78"
         ></path>
-        <path stroke="url(#ribA)" d="M142 90 C 130 118, 154 138, 122 166 C 98 188, 84 214, 52 236"
+        <path
+          stroke="url(#ribA)"
+          d="M142 90 C 130 118, 154 138, 122 166 C 98 188, 84 214, 52 236"
         ></path>
         <path
           stroke="url(#ribB)"
-          d="M158 90 C 172 118, 148 140, 182 168 C 208 190, 226 216, 256 240"></path>
+          d="M158 90 C 172 118, 148 140, 182 168 C 208 190, 226 216, 256 240"
+        ></path>
       </g>
       <!-- the loops darken as they tuck under the wrap -->
       <g fill="none" stroke="var(--knot-3)" stroke-width="9" stroke-linecap="round" opacity=".38">
@@ -107,14 +129,19 @@
       <path
         fill="var(--rib-a1)"
         opacity=".45"
-        d="M134 60 C 141 56, 152 55, 159 58 C 150 60, 141 62, 134 60 Z"></path>
+        d="M134 60 C 141 56, 152 55, 159 58 C 150 60, 141 62, 134 60 Z"
+      ></path>
     </g>
 
     <symbol id="bowPaint" viewBox="0 0 300 280">
-      <g filter="url(#paint)"><use href="#bowBody"></use></g>
+      <g filter="url(#paint)">
+        <use href="#bowBody"></use>
+      </g>
     </symbol>
     <symbol id="bowGrain" viewBox="0 0 300 280">
-      <g filter="url(#paintGrain)"><use href="#bowBody"></use></g>
+      <g filter="url(#paintGrain)">
+        <use href="#bowBody"></use>
+      </g>
     </symbol>
     <!-- unfiltered, for the favicon and anything else rendered tiny -->
     <symbol id="bowFlat" viewBox="0 0 300 280">

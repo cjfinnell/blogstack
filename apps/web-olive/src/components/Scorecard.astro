@@ -49,87 +49,76 @@ const fill = own ? stepAt(own.value) : 0;
 
 <section class:list={['scorecard', { own }]}>
   <div class="headline">
-    {
-      own ? (
-        <span class="score">
-          {own.value}
-          <span class="of">/ {own.max}</span>
-        </span>
-      ) : composite === null ? (
-        <span class="unrated">Unrated</span>
-      ) : (
-        <span class="score tnum">{composite.toFixed(1)}</span>
-      )
-    }
-    {
-      own ? (
-        tier && <span class="tier">{tier.label}</span>
-      ) : (
-        <span class="denominator">
-          {composite === null
-            ? 'Not enough visits to score'
-            : `Composite out of ${String(SCORE_MAX)}`}
-          {' · '}
-          <a href={rubricHref}>how we score</a>
-        </span>
-      )
-    }
+    {own ? (
+      <span class="score">
+        {own.value}
+        <span class="of">/ {own.max}</span>
+      </span>
+    ) : composite === null ? (
+      <span class="unrated">Unrated</span>
+    ) : (
+      <span class="score tnum">{composite.toFixed(1)}</span>
+    )}
+    {own ? (
+      tier && <span class="tier">{tier.label}</span>
+    ) : (
+      <span class="denominator">
+        {composite === null
+          ? 'Not enough visits to score'
+          : `Composite out of ${String(SCORE_MAX)}`}
+        {' · '}
+        <a href={rubricHref}>how we score</a>
+      </span>
+    )}
   </div>
 
-  {
-    own && (
-      <div class="own-rating">
-        {own.html && <p class="note" set:html={own.html} />}
-        {scale.length > 0 && (
-          <div class="scale">
-            <div
-              class="meter"
-              role="img"
-              aria-label={`${String(own.value)} out of ${String(own.max)}`}
-            >
-              <span class="track">
-                <i style={`width:${String(fill)}%`} />
-              </span>
-              {scale.map((step) => (
-                <span class="tick" style={`left:${String(stepAt(step.value))}%`} />
-              ))}
-              <span class="marker" style={`left:${String(fill)}%`} />
-            </div>
-            <ol aria-hidden="true">
-              {scale.map((step) => (
-                <li
-                  class:list={{ on: step === tier }}
-                  style={`left:${String(stepAt(step.value))}%`}
-                >
-                  {step.value} {step.label}
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
-      </div>
-    )
-  }
-
-  {
-    axes.length > 0 && (
-      <ul class="axes">
-        {axes.map((axis) => (
-          <li>
-            <span class="label">{axis.label}</span>
-            <span
-              class="bar"
-              role="img"
-              aria-label={`${axis.label}: ${String(axis.value)} out of ${String(SCORE_MAX)}`}
-            >
-              <i style={`width:${String(axis.percent)}%`} />
+  {own && (
+    <div class="own-rating">
+      {own.html && <p class="note" set:html={own.html} />}
+      {scale.length > 0 && (
+        <div class="scale">
+          <div
+            class="meter"
+            role="img"
+            aria-label={`${String(own.value)} out of ${String(own.max)}`}
+          >
+            <span class="track">
+              <i style={`width:${String(fill)}%`} />
             </span>
-            <span class="val tnum">{axis.value?.toFixed(1)}</span>
-          </li>
-        ))}
-      </ul>
-    )
-  }
+            {scale.map((step) => (
+              <span class="tick" style={`left:${String(stepAt(step.value))}%`} />
+            ))}
+            <span class="marker" style={`left:${String(fill)}%`} />
+          </div>
+          <ol aria-hidden="true">
+            {scale.map((step) => (
+              <li class:list={{ on: step === tier }} style={`left:${String(stepAt(step.value))}%`}>
+                {step.value} {step.label}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </div>
+  )}
+
+  {axes.length > 0 && (
+    <ul class="axes">
+      {axes.map((axis) => (
+        <li>
+          <span class="label">{axis.label}</span>
+          <span
+            class="bar"
+            role="img"
+            aria-label={`${axis.label}: ${String(axis.value)} out of ${String(SCORE_MAX)}`}
+          >
+            <i style={`width:${String(axis.percent)}%`} />
+          </span>
+          <span class="val tnum">{axis.value?.toFixed(1)}</span>
+        </li>
+      ))}
+    </ul>
+  )}
 </section>
 
 <style>

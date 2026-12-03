@@ -21,14 +21,12 @@ if (!post) Astro.response.status = 404;
 const html = post ? await renderPostHtml(post.data?.content, theme) : null;
 ---
 
-{
-  post ? (
-    <PostLayout title={postTitle(post)} publishedAt={postPublishedAt(post)}>
-      <Fragment set:html={html} />
-    </PostLayout>
-  ) : (
-    <PostLayout title="404 — not found" publishedAt={null}>
-      <p>$ cd: no such page</p>
-    </PostLayout>
-  )
-}
+{post ? (
+  <PostLayout title={postTitle(post)} publishedAt={postPublishedAt(post)}>
+    <Fragment set:html={html} />
+  </PostLayout>
+) : (
+  <PostLayout title="404 — not found" publishedAt={null}>
+    <p>$ cd: no such page</p>
+  </PostLayout>
+)}

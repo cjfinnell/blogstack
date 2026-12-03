@@ -162,41 +162,37 @@ const jsonLd = {
   ogImageAlt={hero?.alt}
   jsonLd={jsonLd}
 >
-  {
-    backdrop && (
-      <div
-        class="map-backdrop"
-        aria-hidden="true"
-        style={`--map-light: url("${backdrop.light}"); --map-dark: url("${backdrop.dark}");`}
-      />
-    )
-  }
+  {backdrop && (
+    <div
+      class="map-backdrop"
+      aria-hidden="true"
+      style={`--map-light: url("${backdrop.light}"); --map-dark: url("${backdrop.dark}");`}
+    />
+  )}
   <article class="stage">
     <header class="identity">
-      <p class="kicker">
-        Restaurant review{review.city && ` · ${review.city}`}
-      </p>
+      <p class="kicker">Restaurant review{review.city && ` · ${review.city}`}</p>
       <h1>{title}</h1>
 
-      {
-        review.restaurant && (
-          <p class="restaurant">
-            <span class="label">Dining at: </span>
-            {review.restaurant}
-            {review.address && (
-              <>
-                <span class="slash" aria-hidden="true">
-                  {' / '}
-                </span>
-                <span class="light">{review.address}</span>
-              </>
-            )}
-          </p>
-        )
-      }
+      {review.restaurant && (
+        <p class="restaurant">
+          <span class="label">Dining at: </span>
+          {review.restaurant}
+          {review.address && (
+            <>
+              <span class="slash" aria-hidden="true">
+                {' / '}
+              </span>
+              <span class="light">{review.address}</span>
+            </>
+          )}
+        </p>
+      )}
 
       <ul class="facts">
-        {review.cuisineTags?.map((tag) => <li>{tag}</li>)}
+        {review.cuisineTags?.map((tag) => (
+          <li>{tag}</li>
+        ))}
         {review.neighbourhood && <li>{review.neighbourhood}</li>}
         {band && <li>{review.damage ? `${band} · ${review.damage}` : band}</li>}
         {review.bestOccasion && <li>{review.bestOccasion}</li>}
@@ -205,117 +201,109 @@ const jsonLd = {
 
       <p class="byline">
         {publishedAt && <>Published {formatted(publishedAt)}</>}
-        {
-          review.updatedAt && (
-            <>
-              {' '}
-              · <b>Updated {formatted(review.updatedAt)}</b>
-            </>
-          )
-        }
+        {review.updatedAt && (
+          <>
+            {' '}
+            · <b>Updated {formatted(review.updatedAt)}</b>
+          </>
+        )}
       </p>
 
       {/* Reserve, Directions and Save are deliberately absent. */}
       <div class="actions">
-        <a class="btn" href="/map">See it on the map</a>
+        <a class="btn" href="/map">
+          See it on the map
+        </a>
       </div>
     </header>
 
     <Scorecard review={review} rating={extracted?.rating} scale={extracted?.scale} />
 
-    {
-      hero && (
-        <figure class="hero">
-          <span class="frame">
-            {/* Never lazy on the image the reader came for. */}
-            <img
-              src={hero.src}
-              alt={hero.alt ?? ''}
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              {...(hero.width ? { width: hero.width } : {})}
-              {...(hero.height ? { height: hero.height } : {})}
-            />
-          </span>
-          {(hero.caption ?? hero.credit) && (
-            <figcaption>
-              {hero.caption && <span>{hero.caption}</span>}
-              {hero.credit && <span class="credit">{hero.credit}</span>}
-            </figcaption>
-          )}
-        </figure>
-      )
-    }
+    {hero && (
+      <figure class="hero">
+        <span class="frame">
+          {/* Never lazy on the image the reader came for. */}
+          <img
+            src={hero.src}
+            alt={hero.alt ?? ''}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            {...(hero.width ? { width: hero.width } : {})}
+            {...(hero.height ? { height: hero.height } : {})}
+          />
+        </span>
+        {(hero.caption ?? hero.credit) && (
+          <figcaption>
+            {hero.caption && <span>{hero.caption}</span>}
+            {hero.credit && <span class="credit">{hero.credit}</span>}
+          </figcaption>
+        )}
+      </figure>
+    )}
 
-    {
-      review.verdictSummary && (
-        <div class="verdict">
-          <h2>The short version</h2>
-          <p>{review.verdictSummary}</p>
-          {review.recommendation && <p>{review.recommendation}</p>}
-        </div>
-      )
-    }
+    {review.verdictSummary && (
+      <div class="verdict">
+        <h2>The short version</h2>
+        <p>{review.verdictSummary}</p>
+        {review.recommendation && <p>{review.recommendation}</p>}
+      </div>
+    )}
 
     <div class="prose" set:html={proseBefore} />
-    {
-      extracted && (
-        <>
-          <ReviewFacts facts={extracted.facts} />
-          <div class="prose" set:html={proseAfter} />
-        </>
-      )
-    }
+    {extracted && (
+      <>
+        <ReviewFacts facts={extracted.facts} />
+        <div class="prose" set:html={proseAfter} />
+      </>
+    )}
 
     <DishRundown dishes={dishes} heading="What we ordered" />
 
     <ReviewRubric review={review} revisits={revisits} />
 
-    {
-      review.address && (
-        <section>
-          <h2 class="section-label">Where it is</h2>
-          <dl class="location">
-            <div>
-              <dt>Address</dt>
-              <dd>{review.address}</dd>
-            </div>
-            {review.gettingIn && (
-              <div>
-                <dt>Getting in</dt>
-                <dd>{review.gettingIn}</dd>
-              </div>
-            )}
-            {review.damage && (
-              <div>
-                <dt>The damage</dt>
-                <dd>{review.damage}</dd>
-              </div>
-            )}
-            {/* No opening hours, on purpose: a wrong one is worse than none. */}
-          </dl>
-          <div class="actions">
-            <a
-              class="btn btn--primary"
-              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-                `${review.restaurant ?? title}, ${review.address}`,
-              )}${review.placeId ? `&destination_place_id=${review.placeId}` : ''}`}
-            >
-              Directions
-            </a>
-            <a
-              class="btn"
-              href={`https://maps.apple.com/?daddr=${encodeURIComponent(
-                `${review.restaurant ?? title}, ${review.address}`,
-              )}&dirflg=d`}
-            >
-              Apple Maps
-            </a>
+    {review.address && (
+      <section>
+        <h2 class="section-label">Where it is</h2>
+        <dl class="location">
+          <div>
+            <dt>Address</dt>
+            <dd>{review.address}</dd>
           </div>
-        </section>
-      )
-    }
+          {review.gettingIn && (
+            <div>
+              <dt>Getting in</dt>
+              <dd>{review.gettingIn}</dd>
+            </div>
+          )}
+          {review.damage && (
+            <div>
+              <dt>The damage</dt>
+              <dd>{review.damage}</dd>
+            </div>
+          )}
+          {/* No opening hours, on purpose: a wrong one is worse than none. */}
+        </dl>
+        <div class="actions">
+          <a
+            class="btn btn--primary"
+            href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+              `${review.restaurant ?? title}, ${review.address}`,
+            )}${review.placeId ? `&destination_place_id=${review.placeId}` : ''}`}
+          >
+            Directions
+          </a>
+          <a
+            class="btn"
+            href={`https://maps.apple.com/?daddr=${encodeURIComponent(
+              `${review.restaurant ?? title}, ${review.address}`,
+            )}&dirflg=d`}
+          >
+            Apple Maps
+          </a>
+        </div>
+      </section>
+    )}
   </article>
 </BaseLayout>
 

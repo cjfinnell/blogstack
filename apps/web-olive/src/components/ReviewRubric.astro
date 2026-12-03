@@ -40,121 +40,119 @@ const hasDisclosures = [
 const dateFormat: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
 ---
 
-{
-  (scored.length > 0 || hasDisclosures || revisits.length > 0) && (
-    <section>
-      <h2 class="section-label">How this scored</h2>
+{(scored.length > 0 || hasDisclosures || revisits.length > 0) && (
+  <section>
+    <h2 class="section-label">How this scored</h2>
 
-      <div class="rubric">
-        <header>
-          <div>
-            <h3>{review.restaurant}</h3>
-            {review.badges && review.badges.length > 0 && (
-              <p class="badges">
-                {review.badges.map((badge) => (
-                  <span class="badge">{badge}</span>
-                ))}
-              </p>
-            )}
-          </div>
-          <div class="overall">
-            {composite === null ? (
-              <b class="na">Unrated</b>
-            ) : (
-              <b class="tnum">{composite.toFixed(1)}</b>
-            )}
-            <span>{composite === null ? 'Not enough visits' : 'Composite'}</span>
-          </div>
-        </header>
+    <div class="rubric">
+      <header>
+        <div>
+          <h3>{review.restaurant}</h3>
+          {review.badges && review.badges.length > 0 && (
+            <p class="badges">
+              {review.badges.map((badge) => (
+                <span class="badge">{badge}</span>
+              ))}
+            </p>
+          )}
+        </div>
+        <div class="overall">
+          {composite === null ? (
+            <b class="na">Unrated</b>
+          ) : (
+            <b class="tnum">{composite.toFixed(1)}</b>
+          )}
+          <span>{composite === null ? 'Not enough visits' : 'Composite'}</span>
+        </div>
+      </header>
 
-        {scored.length > 0 && (
-          <ul class="axes">
-            {axes.map((axis) => (
-              <li>
-                <span class="label">{axis.label}</span>
-                <span
-                  class="bar"
-                  role="img"
-                  aria-label={
-                    axis.value === null
-                      ? `${axis.label}: not scored`
-                      : `${axis.label}: ${String(axis.value)} out of ${String(SCORE_MAX)}`
-                  }
-                >
-                  <i style={`width:${String(axis.percent)}%`} />
-                </span>
-                {axis.value === null ? (
-                  <span class="val na">Not scored</span>
-                ) : (
-                  <span class="val tnum">{axis.value.toFixed(1)}</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
+      {scored.length > 0 && (
+        <ul class="axes">
+          {axes.map((axis) => (
+            <li>
+              <span class="label">{axis.label}</span>
+              <span
+                class="bar"
+                role="img"
+                aria-label={
+                  axis.value === null
+                    ? `${axis.label}: not scored`
+                    : `${axis.label}: ${String(axis.value)} out of ${String(SCORE_MAX)}`
+                }
+              >
+                <i style={`width:${String(axis.percent)}%`} />
+              </span>
+              {axis.value === null ? (
+                <span class="val na">Not scored</span>
+              ) : (
+                <span class="val tnum">{axis.value.toFixed(1)}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
 
-        <p class="explainer">
-          <b>The same seven questions, every time</b>
-          Every review here is scored on these seven axes and nothing else, so two reviews can be
-          compared without reading both. The composite is the mean, unweighted — which means a
-          beautiful room cannot buy its way out of an opaque supply chain.{' '}
-          <a href={rubricHref}>The full rubric, with what each number means →</a>
-        </p>
+      <p class="explainer">
+        <b>The same seven questions, every time</b>
+        Every review here is scored on these seven axes and nothing else, so two reviews can be
+        compared without reading both. The composite is the mean, unweighted — which means a
+        beautiful room cannot buy its way out of an opaque supply chain.{' '}
+        <a href={rubricHref}>The full rubric, with what each number means →</a>
+      </p>
 
-        {hasDisclosures && (
-          <div class="disclosures">
-            {disclosures?.howWeAte && (
-              <p>
-                <b>How we ate</b>
-                {disclosures.howWeAte}
-              </p>
-            )}
-            {disclosures?.ownership && (
-              <p>
-                <b>Ownership</b>
-                {disclosures.ownership}
-              </p>
-            )}
-            {disclosures?.supplyChain && (
-              <p>
-                <b>Supply chain</b>
-                {disclosures.supplyChain}
-              </p>
-            )}
-            {disclosures?.interview && (
-              <p>
-                <b>Interview</b>
-                {disclosures.interview}
-              </p>
-            )}
-          </div>
-        )}
+      {hasDisclosures && (
+        <div class="disclosures">
+          {disclosures?.howWeAte && (
+            <p>
+              <b>How we ate</b>
+              {disclosures.howWeAte}
+            </p>
+          )}
+          {disclosures?.ownership && (
+            <p>
+              <b>Ownership</b>
+              {disclosures.ownership}
+            </p>
+          )}
+          {disclosures?.supplyChain && (
+            <p>
+              <b>Supply chain</b>
+              {disclosures.supplyChain}
+            </p>
+          )}
+          {disclosures?.interview && (
+            <p>
+              <b>Interview</b>
+              {disclosures.interview}
+            </p>
+          )}
+        </div>
+      )}
 
-        {revisits.length > 0 && (
-          <div class="revisits">
-            <h4>Living updates — this review changes when the restaurant does</h4>
-            {revisits.map((revisit) => (
-              <div class="revisit">
-                <time datetime={revisit.date}>
-                  {new Date(revisit.date).toLocaleDateString('en-GB', dateFormat)}
-                  {revisit.visitNumber && ` · visit ${String(revisit.visitNumber)}`}
-                </time>
-                <p>{revisit.note}</p>
-              </div>
-            ))}
-            {review.nextRevisit && (
-              <p class="next">
-                Next scheduled revisit —{' '}
-                {new Date(review.nextRevisit).toLocaleDateString('en-GB', dateFormat)}. This page is
-                updated, not replaced.
-              </p>
-            )}
-          </div>
-        )}
-      </div>
-    </section>
-  )
-}
+      {revisits.length > 0 && (
+        <div class="revisits">
+          <h4>Living updates — this review changes when the restaurant does</h4>
+          {revisits.map((revisit) => (
+            <div class="revisit">
+              <time datetime={revisit.date}>
+                {new Date(revisit.date).toLocaleDateString('en-GB', dateFormat)}
+                {revisit.visitNumber && ` · visit ${String(revisit.visitNumber)}`}
+              </time>
+              <p>{revisit.note}</p>
+            </div>
+          ))}
+          {review.nextRevisit && (
+            <p class="next">
+              Next scheduled revisit —{' '}
+              {new Date(review.nextRevisit).toLocaleDateString('en-GB', dateFormat)}. This page is
+              updated, not replaced.
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  </section>
+)}
 
 <style>
   .section-label {

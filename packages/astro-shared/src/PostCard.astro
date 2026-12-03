@@ -12,18 +12,18 @@ const publishedAt = postPublishedAt(post);
 ---
 
 <article class="card">
-  <h2><a href={`${basePath}/${postSlug(post)}/`}>{postTitle(post)}</a></h2>
-  {
-    publishedAt && (
-      <time datetime={publishedAt} class="date">
-        {new Date(publishedAt).toLocaleDateString('en-US', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        })}
-      </time>
-    )
-  }
+  <h2>
+    <a href={`${basePath}/${postSlug(post)}/`}>{postTitle(post)}</a>
+  </h2>
+  {publishedAt && (
+    <time datetime={publishedAt} class="date">
+      {new Date(publishedAt).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })}
+    </time>
+  )}
 </article>
 
 <style>
