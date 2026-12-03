@@ -60,31 +60,25 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site ?? Astro.url).toString(
     <link rel="alternate" type="application/rss+xml" title={settings.siteName} href="/rss.xml" />
     <title>{title}</title>
 
-    {
-      /* Open Graph. None of this existed before; a bare link preview is a real
-        cost for a site whose readers arrive by sharing. */
-    }
+    {/* Open Graph. None of this existed before; a bare link preview is a real
+        cost for a site whose readers arrive by sharing. */}
     <meta property="og:site_name" content={settings.siteName} />
     <meta property="og:title" content={title} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     {description && <meta property="og:description" content={description} />}
-    {
-      ogImageUrl && (
-        <>
-          <meta property="og:image" content={ogImageUrl} />
-          {/* Declared dimensions let the preview reserve space before the
+    {ogImageUrl && (
+      <>
+        <meta property="og:image" content={ogImageUrl} />
+        {/* Declared dimensions let the preview reserve space before the
               image loads. */}
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
-          <meta property="og:image:alt" content={ogImageAlt ?? title} />
-        </>
-      )
-    }
-    {
-      /* Without an explicit card type you get the small square preview even
-        when a large image is supplied. */
-    }
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={ogImageAlt ?? title} />
+      </>
+    )}
+    {/* Without an explicit card type you get the small square preview even
+        when a large image is supplied. */}
     <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
 
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
@@ -106,7 +100,9 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site ?? Astro.url).toString(
     <style is:global set:html={tokenCss}></style>
   </head>
   <body>
-    <a class="skip-link" href="#main">{title}</a>
+    <a class="skip-link" href="#main">
+      {title}
+    </a>
     <BowDefs />
     <Masthead settings={settings} size={size} current={current} />
     <main id="main">

@@ -34,18 +34,16 @@ const { size, siteName, href = '/' } = Astro.props;
 ---
 
 <a class:list={['wordmark', `is-${size}`]} href={href} data-face={brand.wordmarkFace}>
-  {
-    wordmarkNeedsFlourish ? (
-      <span class="flourished">
-        {siteName}
-        <svg viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path d="M8 18 C 90 50, 300 56, 470 28 C 522 19, 566 8, 586 2 C 574 22, 540 38, 500 46" />
-        </svg>
-      </span>
-    ) : (
-      siteName
-    )
-  }
+  {wordmarkNeedsFlourish ? (
+    <span class="flourished">
+      {siteName}
+      <svg viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M8 18 C 90 50, 300 56, 470 28 C 522 19, 566 8, 586 2 C 574 22, 540 38, 500 46" />
+      </svg>
+    </span>
+  ) : (
+    siteName
+  )}
 </a>
 
 <style>
