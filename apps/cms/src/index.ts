@@ -6,6 +6,7 @@ import siteCopyCollection from './collections/site-copy.collection';
 import { guardGlobalVariables } from './global-variables-guard';
 import { hoistLexicalImportMap } from './lexical-importmap';
 import { publishHookPlugin } from './plugins/publish-hook';
+import { guardSeedAdmin } from './seed-admin-guard';
 
 // Trigger preview-cms: exercises the new PR-preview dev CMS deploy/migrate/seed path.
 registerCollections([blogPostsCollection, siteCopyCollection]);
@@ -72,6 +73,14 @@ export default {
     // user plugin, so a plugin-mounted middleware would never run.
     const refused = guardGlobalVariables(request);
     if (refused) return refused;
+
+    // Core beta.26 mounts an unauthenticated POST /auth/seed-admin that
+    // creates or resets fixed-password admin/editor accounts — instant CMS
+    // takeover for anyone who can reach the Worker. See seed-admin-guard.ts
+    // for why it is a 404, why every method, and why the wrapper (not a
+    // plugin) is the only place ahead of core's route table.
+    const buried = guardSeedAdmin(request);
+    if (buried) return buried;
 
     // See lexical-importmap.ts — without this the rich text editor never boots
     // in Firefox/Safari and every save fails with "Content is required".
