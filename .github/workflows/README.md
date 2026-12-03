@@ -53,9 +53,12 @@ credentials or hostnames. `ci-gen-wrangler` (see
 fails if any production host secret is in scope.
 
 When the PR closes, `preview.yml`'s cleanup job deletes the Worker, marks the
-deployments inactive, deletes them, and deletes the Environment.
+deployments inactive, deletes them, and deletes the Environment — but the
+Environment only once the Worker is verifiably gone, so a failed delete leaves
+it behind as the reconcile job's retry token instead of orphaning a live Worker.
 `preview-reconcile.yml` sweeps nightly for orphans, since a `closed` webhook can
-be dropped entirely.
+be dropped entirely: first `pr-N-<site>` environments, then Workers by name
+(`blogstack-web-<site>-pr-N`), for live Workers whose Environment is already gone.
 
 This is a per-PR Worker rather than `wrangler versions upload` because
 Cloudflare has no per-version or per-alias delete — a version-based preview

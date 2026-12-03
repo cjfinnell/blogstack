@@ -4,7 +4,10 @@ name: Preview reconcile
 # dropped outright (no workflow run at all), and a cleanup run can fail after
 # deleting the Worker but before deleting the environment. Either way the repo
 # is left with a `pr-N-<site>` environment, and possibly a live Worker, for a
-# PR that is no longer open. This sweeps both, nightly.
+# PR that is no longer open. It can fail the other way round too — the old
+# cleanup deleted the environment even when the Worker delete failed, leaving
+# a live Worker no environment-based sweep could ever see again (#63). So this
+# sweeps twice nightly: environments first, then Workers by name.
 on:
   schedule:
     - cron: '17 8 * * *'
@@ -49,7 +52,14 @@ jobs:
 
             echo "Orphaned: $env_name (PR #$n not open) — cleaning up"
 
-            echo y | npx wrangler delete --name "blogstack-web-${site}-pr-${n}" || true
+            # The environment is this sweep's index and its retry token: drop it
+            # only once the Worker is verifiably gone. The old `|| true` here
+            # deleted it despite a failed Worker delete — that is how #63's
+            # Worker outlived its environment.
+            if ! ./.github/scripts/delete-preview-worker.sh "blogstack-web-${site}-pr-${n}"; then
+              echo "::warning::Worker blogstack-web-${site}-pr-${n} still live — keeping $env_name for the next sweep."
+              continue
+            fi
 
             for id in $(gh api "repos/${{ github.repository }}/deployments" --paginate \
                           --jq ".[] | select(.environment == \"$env_name\") | .id"); do
@@ -64,6 +74,36 @@ jobs:
               echo "::error::failed to delete environment $env_name"
               failed=1
             fi
+          done
+
+          # Worker-name-driven sweep. The loop above is keyed on environments, so
+          # a Worker whose environment was already deleted (#63's failure mode)
+          # could never reappear there. Sweep the Cloudflare side by name
+          # instead: any Worker matching blogstack-web-<site>-pr-<N> whose PR is
+          # not open is a preview Worker with nothing left keeping it alive,
+          # environment or not. Production never matches — blogstack-web-<site>
+          # and blogstack-web-<site>-draft carry no -pr-<N> suffix.
+          page=1
+          while :; do
+            resp=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/services?per_page=100&page=$page") || {
+              echo "::error::failed to list Workers (page $page)"
+              failed=1
+              break
+            }
+            while IFS= read -r worker_name; do
+              n="${worker_name##*-pr-}"
+              if printf '%s\n' "$OPEN_PRS" | grep -qx "$n"; then
+                continue
+              fi
+              echo "Orphaned Worker: $worker_name (PR #$n not open) — deleting"
+              ./.github/scripts/delete-preview-worker.sh "$worker_name" || failed=1
+            done < <(printf '%s' "$resp" | jq -r '.result[].name | select(test("^blogstack-web-.+-pr-[0-9]+$"))')
+            total_pages=$(printf '%s' "$resp" | jq -r '.result_info.total_pages // 1')
+            if [ "$page" -ge "$total_pages" ]; then
+              break
+            fi
+            page=$((page + 1))
           done
 
           # Surface a persistent failure instead of silently no-op'ing every night.
