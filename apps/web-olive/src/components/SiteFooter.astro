@@ -15,16 +15,14 @@ const { settings } = Astro.props;
       <Bow width={96} />
       <p class="mission">{settings.missionLine}</p>
     </div>
-    {
-      settings.footerColumns.map((column) => (
-        <nav>
-          <b>{column.heading}</b>
-          {column.links.map((link) => (
-            <a href={link.href}>{link.label}</a>
-          ))}
-        </nav>
-      ))
-    }
+    {settings.footerColumns.map((column) => (
+      <nav>
+        <b>{column.heading}</b>
+        {column.links.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </nav>
+    ))}
   </div>
 </footer>
 

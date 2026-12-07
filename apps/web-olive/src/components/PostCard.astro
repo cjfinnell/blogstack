@@ -12,26 +12,24 @@ const review = reviewMeta(post);
 ---
 
 <article class="card">
-  <h2><a href={`/posts/${postSlug(post)}/`}>{postTitle(post)}</a></h2>
+  <h2>
+    <a href={`/posts/${postSlug(post)}/`}>{postTitle(post)}</a>
+  </h2>
   <p class="meta">
-    {
-      publishedAt && (
-        <time datetime={publishedAt} class="date">
-          {new Date(publishedAt).toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-          })}
-        </time>
-      )
-    }
-    {
-      review?.rating != null && (
-        <span class="score">
-          {review.rating} / {review.ratingScaleMax ?? 4}
-        </span>
-      )
-    }
+    {publishedAt && (
+      <time datetime={publishedAt} class="date">
+        {new Date(publishedAt).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        })}
+      </time>
+    )}
+    {review?.rating != null && (
+      <span class="score">
+        {review.rating} / {review.ratingScaleMax ?? 4}
+      </span>
+    )}
     {review?.city && <span class="city">{review.city}</span>}
   </p>
   {review?.verdictSummary && <p class="verdict">{review.verdictSummary}</p>}

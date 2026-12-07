@@ -12,14 +12,14 @@ const settings = await getSettings();
   <div class="wrap page">
     <h1>Latest posts</h1>
     {posts.length === 0 && <p>No posts published yet.</p>}
-    {posts.map((post) => <PostCard post={post} />)}
-    {
-      posts.length > 0 && (
-        <p class="view-all">
-          <a href="/posts">View all posts &rarr;</a>
-        </p>
-      )
-    }
+    {posts.map((post) => (
+      <PostCard post={post} />
+    ))}
+    {posts.length > 0 && (
+      <p class="view-all">
+        <a href="/posts">View all posts &rarr;</a>
+      </p>
+    )}
   </div>
 </BaseLayout>
 

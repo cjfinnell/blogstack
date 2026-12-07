@@ -47,8 +47,12 @@ const headerCss = `
 
 <header>
   <nav>
-    <a href="/" class="brand">{brand}</a>
-    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    <a href="/" class="brand">
+      {brand}
+    </a>
+    {links.map((link) => (
+      <a href={link.href}>{link.label}</a>
+    ))}
     <ThemeToggle />
   </nav>
 </header>

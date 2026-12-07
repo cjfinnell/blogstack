@@ -16,30 +16,28 @@ interface Props {
 const { dishes, heading } = Astro.props;
 ---
 
-{
-  dishes.length > 0 && (
-    <section class="rundown">
-      <h2 class="section-label">{heading}</h2>
-      {dishes.map((dish) => (
-        <article class="dish">
-          {dish.photo?.src && (
-            <span class="thumb">
-              <img src={dish.photo.src} alt={dish.photo.alt ?? ''} loading="lazy" />
-            </span>
-          )}
-          <div>
-            <h3>
-              {dish.name}
-              {dish.verdict === 'must' && <span class="must">Must order</span>}
-              {dish.verdict === 'skip' && <span class="skip">Skip</span>}
-            </h3>
-            {dish.note && <p>{dish.note}</p>}
-          </div>
-        </article>
-      ))}
-    </section>
-  )
-}
+{dishes.length > 0 && (
+  <section class="rundown">
+    <h2 class="section-label">{heading}</h2>
+    {dishes.map((dish) => (
+      <article class="dish">
+        {dish.photo?.src && (
+          <span class="thumb">
+            <img src={dish.photo.src} alt={dish.photo.alt ?? ''} loading="lazy" />
+          </span>
+        )}
+        <div>
+          <h3>
+            {dish.name}
+            {dish.verdict === 'must' && <span class="must">Must order</span>}
+            {dish.verdict === 'skip' && <span class="skip">Skip</span>}
+          </h3>
+          {dish.note && <p>{dish.note}</p>}
+        </div>
+      </article>
+    ))}
+  </section>
+)}
 
 <style>
   .section-label {

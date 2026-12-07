@@ -35,18 +35,16 @@ const html =
     : rendered;
 ---
 
-{
-  !post ? (
-    <PostLayout title="404 — not found" publishedAt={null}>
-      <p>Not found.</p>
-    </PostLayout>
-  ) : review ? (
-    <ReviewLayout title={postTitle(post)} publishedAt={postPublishedAt(post)} review={review}>
-      <Fragment set:html={html} />
-    </ReviewLayout>
-  ) : (
-    <PostLayout title={postTitle(post)} publishedAt={postPublishedAt(post)}>
-      <Fragment set:html={html} />
-    </PostLayout>
-  )
-}
+{!post ? (
+  <PostLayout title="404 — not found" publishedAt={null}>
+    <p>Not found.</p>
+  </PostLayout>
+) : review ? (
+  <ReviewLayout title={postTitle(post)} publishedAt={postPublishedAt(post)} review={review}>
+    <Fragment set:html={html} />
+  </ReviewLayout>
+) : (
+  <PostLayout title={postTitle(post)} publishedAt={postPublishedAt(post)}>
+    <Fragment set:html={html} />
+  </PostLayout>
+)}
